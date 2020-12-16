@@ -6,3 +6,9 @@ Installing dependencies:
 * install dependencies with `rosdep install --from-paths src --ignore-src -y`
 * build the dependencies
 * install the repo and build
+
+
+Start with the following launch file:
+
+```ros2 launch robot_spawner_pkg multi_robot.launch.py```
+This should start the simulation and three robots, performing random walk.
