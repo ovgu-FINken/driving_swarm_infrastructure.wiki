@@ -12,3 +12,5 @@ Start with the following launch file:
 
 ```ros2 launch robot_spawner_pkg multi_robot.launch.py```
 This should start the simulation and three robots, performing random walk.
+
+With `simulator := gzserver` you can run gazebo without the gui.
