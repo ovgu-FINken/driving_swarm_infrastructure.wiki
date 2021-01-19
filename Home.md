@@ -1,17 +1,18 @@
-Welcome to the driving_swarm_infrastructure wiki!
+Welcome to the `driving_swarm_infrastructure` wiki!
 
-Installing dependencies:
-* install the package libasio-dev
-* install the repos with vcs import to a separate folder
-* install dependencies with `rosdep install --from-paths src --ignore-src -y`
-* build the dependencies
-* install the repo and build
+This is the home of all documentation and help for the driving\_swarm!
 
+# ROS2-Setup
 
-Start with the following launch file:
+- [Setup ROS2 manually](manual-setup)
+- [Setup and use ROS2 with **docker**](driving_swarm_docker)
+- [Setup and use the basic `driving_swarm_infrastructure`-package](driving_swarm_infrastructure)
 
-```ros2 launch robot_spawner_pkg multi_robot.launch.py```
-This should start the simulation and three robots, performing random walk.
+# Packages
 
-With `simulator:=gzserver` you can run gazebo without the gui.
-With `behaviour:=False` you can start the robots without the controller. The idea behind this option is to include multi_robot_launch in your own package with the argument, this way you only have to start your own controllers in your launch-file.
+- [driving_swarm_evolution - Evolutionary Algorithms with turtlebots](driving_swarm_evolution)
+
+# Help
+
+- [The ROS-index](https://index.ros.org/)
+- [The ROS2-wiki](https://index.ros.org/doc/ros2/)
