@@ -1,4 +1,6 @@
-stub
+# Description
+
+- [Link to repository](https://github.com/ovgu-FINken/driving_swarm_docker)
 
 TODO:
 - explain what this repo is for
