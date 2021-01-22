@@ -5,13 +5,14 @@
 This repository is for getting started quicker and developing more easily for Driving Swarm.
 It utilises [`docker`](https://docker.com) to deploy (multiple) instances of ROS-environments, both for development (with a virtualised desktop) and for running simulations e.g. on a server for faster performance.
 
+**TODO** screenshot dev-env
 
 # Setup
 
 - Install [`docker`](https://docs.docker.com/engine/install/)
-- (Optional) Clone the repo (using [git](https://git-scm.com/downloads)) for using advanced setup or developing your own image
-- (Optional) For using `docker-compose` you will have to [install](https://docs.docker.com/compose/install/) it (on the subsystem)
-- (GPU-Support) Have a somewhat recent version of Mesa, or, if using nvidia's proprietary driver, see [here](#with-a-nvidia-gpu)
+- *Advanced:* Clone the repo (using [git](https://git-scm.com/downloads)) for using advanced setup or developing your own image
+- *Advanced:* For using `docker-compose` you will have to [install](https://docs.docker.com/compose/install/) it (on the subsystem)
+- *GPU-Support:* Have a somewhat recent version of Mesa, or, if using nvidia's proprietary driver, see [here](#with-a-nvidia-gpu)
 - Use either the [quick method](#development-quickstart) or the method [using docker-compose](#docker-compose)
 
 ## On Windows
@@ -61,6 +62,8 @@ docker run --name ros-development -d -h ros-development \
 
 ## docker-compose
 
+For using more advanced options (via the `docker-compose.yaml`-file) or deploying containers on a server, you should use `docker-compose`
+
 To start a docker-container named `image`:
 ```bash
 git clone git@github.com:ovgu-FINken/driving_swarm_docker.git
@@ -74,7 +77,7 @@ docker-compose up image
 
 ### Using make and manual builds
 
-Manually building will take a long time.
+Manually building will take a long time (it is necessary for developing your own dockerfiles however).
 
 To build a specific image with docker-compose use:
 
@@ -88,7 +91,7 @@ You can also just run `make image` to make the respective image (`make` should b
 
 ## Develop and Deploy your own Image
 
-TODO
+**TODO**
 
 # Known Issues, Bugs and Workarounds
 
