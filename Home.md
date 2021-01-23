@@ -1,6 +1,6 @@
 Welcome to the `driving_swarm_infrastructure` wiki!
 
-This is the home of all documentation and help for the driving\_swarm!
+This is also the home of all documentation and help for the **Driving Swarm**!
 
 # ROS2-Setup
 
