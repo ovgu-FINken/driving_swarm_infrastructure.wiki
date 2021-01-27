@@ -134,7 +134,15 @@ This should provide you with an easy, quickstart solution for deployment.
 
 # Known Issues, Bugs and Workarounds
 
+## Issues
+- High CPU-load (with e.g. gazebo)
+  - To test if you have GPU-support enabled and working, try running `glxheads` to check your renderer-string
+  - If it says `llvmpipe`, GPU-support is **not** working (if it says `Intel` / `AMD` / `Nvidia`, it works) 
+
+## Caveats
 - Did not test nvidia-GPU-support on WSL2 yet
+
+
 - Nothing else yet :sweat_smile: 
 
 # Help
