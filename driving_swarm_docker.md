@@ -5,8 +5,6 @@
 This repository is for getting started quicker and developing more easily for Driving Swarm.
 It utilises [`docker`](https://docker.com) to deploy (multiple) instances of ROS-environments, both for development (with a virtualised desktop) and for running simulations e.g. on a server for faster performance.
 
-**TODO** actually push screenshots to wiki
-
 ![Rviz in XFCE](https://github.com/ovgu-FINken/driving_swarm_docker/wiki/driving_swarm_docker_xfce_rviz.png)
 ![Gazebo in XFCE](https://github.com/ovgu-FINken/driving_swarm_docker/wiki/driving_swarm_docker_xfce_gazebo.png)
 ![Terminals in XFCE](https://github.com/ovgu-FINken/driving_swarm_docker/wiki/driving_swarm_docker_xfce_terminals.png)
