@@ -7,10 +7,10 @@ It utilises [`docker`](https://docker.com) to deploy (multiple) instances of ROS
 
 **TODO** actually push screenshots to wiki
 
-![Rviz in XFCE](drving_swarm_docker_xfce_rviz.png)
-![Gazebo in XFCE](driving_swarm_docker_xfce_gazebo.png)
-![Terminals in XFCE](driving_swarm_docker_xfce_terminals.png)
-![Theia](driving_swarm_docker_theia.png)
+![Rviz in XFCE](https://github.com/ovgu-FINken/driving_swarm_docker/wiki/driving_swarm_docker_xfce_rviz.png)
+![Gazebo in XFCE](https://github.com/ovgu-FINken/driving_swarm_docker/wiki/driving_swarm_docker_xfce_gazebo.png)
+![Terminals in XFCE](https://github.com/ovgu-FINken/driving_swarm_docker/wiki/driving_swarm_docker_xfce_terminals.png)
+![Theia](https://github.com/ovgu-FINken/driving_swarm_docker/wiki/driving_swarm_docker_theia.png)
 
 
 # Setup
