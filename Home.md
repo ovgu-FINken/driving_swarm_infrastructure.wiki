@@ -14,7 +14,7 @@ This is also the home of all documentation and help for the **Driving Swarm**!
 
 # Robots
 - [Which Robots are ready for usage?](Working-robos)
-- [How to record a map?](Mapping)
+- [How to record a map?](Record-a-map-with-a-real-Turtlebot3)
 
 # Help
 
