@@ -31,11 +31,11 @@
 ## Staging in experiments
 
 * There are two topics involved in staging experiments:
-* The global topic */command* is for managing global commands: "ready", "go", "stop"
+    * The global topic */command* is for managing global commands: "ready", "go", "stop"
 * Each robot should publish a *status* topic, which can be "ready", "running" or "done"
 * Each experiment should be designed to adhere to this general procedure (which may be extended in the future, i.e. to reset experiments)
 
 ## Evaluating the data
 
-* The data recorded by rosbag can be analyzed using jupyter-notebooks
-* To import the data, use the ``experiment_measurement`` code, see an example at TBD
+* The data recorded by rosbag can be analyzed using jupyter-notebooks (until a better documentation is available, refer to [this](https://github.com/ovgu-FINken/driving_swarm_infrastructure/issues/21))
+* To import the data, use the ``experiment_measurement`` code (run `python3 data_aggregation.py -h` in the experiment_measurement folder for usage)
