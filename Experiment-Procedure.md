@@ -13,16 +13,20 @@
 ## Gathering data with rosbag2
 
 * In order to gather data you will need the tool [rosbag2](https://docs.ros.org/en/foxy/Tutorials/Ros2bag/Recording-And-Playing-Back-Data.html) 
-* This tool needs a configuration, stating which __topics__ are to be recorded (in the launch file, set the 'rosbag_topics_file', e.g. like [this](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/robot_spawner_pkg/params/rosbag_topics_flocking.yaml))
-* Pay attention to the __qos-profile__ the topic has -- this could require [overriding](https://docs.ros.org/en/foxy/Tutorials/Ros2bag/Overriding-QoS-Policies-For-Recording-And-Playback.html) the default settings of rosbag2, e.g. laser-scan topic (in the launch file, set the 'qos_override_file', e.g. like [this](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/robot_spawner_pkg/params/qos_override_sim.yaml)
+* This tool needs a configuration, stating which __topics__ are to be recorded
+    * if you use the multi_(real)_robot launch file, set the 'rosbag_topics_file' like in [this example](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/robot_spawner_pkg/params/rosbag_topics_flocking.yaml)
+* Pay attention to the __qos-profile__ the topic has -- this could require [overriding](https://docs.ros.org/en/foxy/Tutorials/Ros2bag/Overriding-QoS-Policies-For-Recording-And-Playback.html) the default settings of rosbag2, e.g. laser-scan topic 
+    * if you use the multi_(real)_robot launch file, set the 'qos_override_file' like in [this example](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/robot_spawner_pkg/params/qos_override_sim.yaml)
 
 
 
 ## Starting the code
 
-* start the robots
-* launch your code on the controlling Laptop
-* launch rosbag2, to record the data
+* For real world experiments: place the robots at their starting positions, turn them on
+    * Note: Sometimes the robots don't boot correctly -- make sure the laser scanner turns quickly and all the required topics are active (use rqt)
+* For simulation experiments: make sure Gazebo launches without any error
+* Launch your code on the controlling laptop (if you're using rviz, make sure the tf-positions and/or robot description is active)
+* If this wasn't already started with the multi_(real)_robot launch file, now launch __rosbag2__ to record the data
 
 ## Staging in experiments
 
