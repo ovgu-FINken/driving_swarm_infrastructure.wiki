@@ -10,14 +10,14 @@
 * For real world experiments: record a __map__ (--> [how to](https://github.com/ovgu-FINken/driving_swarm_infrastructure/wiki/Record-a-map-with-a-real-Turtlebot3))
 * For simulation world experiments: convert this map to a __gazebo__ world (with [map2gazebo](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/map2gazebo/launch/mapfromfile2gazebo.launch.py))
 
-* Equip all robots with fully charged batteries, and equip all charging stations with the uncharged batteries
+* Equip all robots with fully charged __batteries__, and equip all charging stations with the uncharged batteries
 
 
 ## Gathering data
 
 * In order to gather data you will need the tool [rosbag2](https://docs.ros.org/en/foxy/Tutorials/Ros2bag/Recording-And-Playing-Back-Data.html) 
 * This tool needs a configuration, stating which topics are to be recorded (in the launch file, set the 'rosbag_topics_file', e.g. like [this](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/robot_spawner_pkg/params/rosbag_topics_flocking.yaml))
-* Pay attention to the qos-profile the topic has -- especially for the laser-scan topic (in the launch file, set the 'qos_override_file', e.g. like [this](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/robot_spawner_pkg/params/qos_override_sim.yaml)
+* Pay attention to the qos-profile the topic has -- this could require [overriding](https://docs.ros.org/en/foxy/Tutorials/Ros2bag/Overriding-QoS-Policies-For-Recording-And-Playback.html) the default settings of rosbag2, e.g. laser-scan topic (in the launch file, set the 'qos_override_file', e.g. like [this](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/robot_spawner_pkg/params/qos_override_sim.yaml)
 
 
 ## Starting the code
