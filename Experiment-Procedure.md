@@ -1,12 +1,12 @@
 ## Preparing Experiments
 
-* Prerequisite: code and respective launch files are ready
+* __Prerequisite__: code and respective launch files are ready, i.e.:
+    * the launch file for your own navigation code
     * multi_robot.launch.py for simulated environment, multi_real_robot_fixed_pos.launch.py for real environment (both starting the map server, localisation with amcl and initial pose publisher, rviz, rosbag recording)
-    * + launch file for your own navigation code
-    * ! Make sure all required parameters and files you want to use, i.e. pass to the launch files, are ready as well
-  
-* Record a map if you plan to do real experiments
-* Convert the map to a gazebo world (in case you want to do both real+simulated env)
+    * ! Make sure you are familiar with all the required parameters/files you need to pass to the launch files
+
+* For real world experiments: record a map (--> how to)
+* For simulation world experiments: convert this map to a gazebo world (with map2gazebo)
 * Equip all charging stations with uncharged batteries, equip all robots with fully charged batteries
 
 
