@@ -37,8 +37,7 @@
 
 ## Evaluating the data
 
-* * ()
-
-* The data recorded by rosbag can be analyzed using:
-    * interpretation tools for csv format (e.g. Excel) -- to create a csv file run `python3 data_aggregation.py -h` in the experiment_measurement folder and adhere to the help description for usage
-    * jupyter-notebooks (until a better documentation is available, refer to [this](https://github.com/ovgu-FINken/driving_swarm_infrastructure/issues/21)) -- to import the data, use the ``experiment_measurement`` code ()
+* The data recorded by rosbag2 is stored in a sqlite database
+* It can be analyzed using:
+    * any tool processing .csv format (e.g. Excel) -- to create a csv file run `python3 data_aggregation.py -h` in the experiment_measurement folder and adhere to the help description for usage
+    * jupyter-notebooks (until a better documentation is available, refer to [this](https://github.com/ovgu-FINken/driving_swarm_infrastructure/issues/21)) -- to import the data, use the ``experiment_measurement`` code (example: )
