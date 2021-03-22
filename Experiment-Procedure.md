@@ -2,11 +2,14 @@
 
 * __Prerequisite__: code and respective launch files are ready, i.e.:
     * the launch file for your own navigation code
-    * multi_robot.launch.py for simulated environment, multi_real_robot_fixed_pos.launch.py for real environment (both starting the map server, localisation with amcl and initial pose publisher, rviz, rosbag recording)
+    * multi_robot.launch.py for simulated environment, multi_real_robot_fixed_pos.launch.py for real environment (both starting the map server, localisation with amcl and initial pose publisher, rviz, [rosbag recording](##gathering-data))
     * ! Make sure you are familiar with all the required parameters/files you need to pass to the launch files
 
-* For real world experiments: record a map (--> how to)
-* For simulation world experiments: convert this map to a gazebo world (with map2gazebo)
+* Define the __scenarios__ (real and/or simulated world, environment, swarm properties, task)
+
+* For real world experiments: record a __map__ (--> [how to](https://github.com/ovgu-FINken/driving_swarm_infrastructure/wiki/Record-a-map-with-a-real-Turtlebot3))
+* For simulation world experiments: convert this map to a __gazebo__ world (with [map2gazebo](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/map2gazebo/launch/mapfromfile2gazebo.launch.py))
+
 * Equip all charging stations with uncharged batteries, equip all robots with fully charged batteries
 
 
