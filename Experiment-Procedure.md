@@ -4,6 +4,8 @@
     * the launch file for your own navigation code
     * [multi_robot.launch.py](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/robot_spawner_pkg/launch/multi_robot.launch.py) for simulated environment, [multi_real_robot_fix_pos.launch.py](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/robot_spawner_pkg/launch/multi_real_robot_fix_pos.launch.py) for real environment (both starting the map server, localisation with amcl and initial pose publisher, rviz, [rosbag recording](#gathering-data))
     * ! Make sure you are familiar with all the required parameters/files you need to pass to the launch files
+    * Do a test run and analyze it to see that the process works
+    * Real experiments will not behave similar to the simulation (do a test run for real robots)
 * Define the __scenarios__ (real and/or simulated world, environment, swarm properties, task)
 * For real world experiments: record a __map__ (--> [how to](https://github.com/ovgu-FINken/driving_swarm_infrastructure/wiki/Record-a-map-with-a-real-Turtlebot3))
 * For simulation world experiments: convert this map to a __gazebo__ world (with [map2gazebo](https://github.com/ovgu-FINken/driving_swarm_infrastructure/blob/master/src/map2gazebo/launch/mapfromfile2gazebo.launch.py))
