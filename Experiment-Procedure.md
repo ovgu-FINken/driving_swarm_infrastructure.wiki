@@ -36,6 +36,9 @@
     * The global topic */command* is for managing global commands: "ready", "go", "stop"
 * Each robot should publish a *status* topic, which can be "ready", "running" or "done"
 * Each experiment should be designed to adhere to this general procedure (which may be extended in the future, i.e. to reset experiments)
+* The command node which sends the commands has a parameter "run_timeout" which can be set to end experiments after a set time
+    * You can pass `run_timeout:=100.0` to the default multi-robot launchfiles to set the timer
+    * The launch file will stop all nodes, after the command node is shutting down
 
 ## Evaluating the data
 
