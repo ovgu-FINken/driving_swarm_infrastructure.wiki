@@ -16,7 +16,7 @@ It can not (yet):
 - Do real / hybrid evaluation (real and simulated robots)
 - Do empirical evaluation, as evaluation is only done once (which is problematic but will be fixed in the `main`-branch)
 
-TODO screenshot plot + behaviour with arrows
+**TODO** screenshot plot + behaviour with arrows
 
 # Setup
 - Setup ROS2 and Gazebo
@@ -46,6 +46,7 @@ docker run --rm --name dsevolution -h dsevolution --device=/dev/dri \
      ovgudrivingswarm/turtlebot \
 ```
 
+
 # Usage
 - Run `ros2 launch driving_swarm_evolution multi_bots.launch.py num_worlds:=X num_bots:=Y file_world:=arena_empty.world`
   - This spawns `X` worlds with the `arena_empty.world`-world (from this package)
@@ -67,9 +68,12 @@ docker run --rm --name dsevolution -h dsevolution --device=/dev/dri \
 - General default values for the launch-files can be viewed with `ros2 launch driving_swarm_evolution <>.launch.py --show-args`
 - A full run of a default `fsm_ea.launch.py` (100 generations, population size of 30, 15 offspring) on an Intel Core i7-8550U-Notebook with an evaluation time of 60s takes about 2.5h
 
+
 # Development and Extending
 This package can be extended by adding your own evolution classes / functions (which mutate & recombine genomes),
 fitness function nodes (which rate the fitness of individuals) and evaluation nodes (which control everything from execution to calling the fitness etc. for evaluation)
+
+**TODO** add code-examples
 
 <!-- TODO add correct class information - potentially no start_genome -->
 ## Using your own evolution functions
@@ -132,8 +136,10 @@ This is still completely unsupported, but planned for the future.
 ## Scripts
 - **stat_plot.py**: Plots a fitness over generations graph for the generated `<timestamp>.csv`-files (by `dist_ea`) `python3 stat_plot.py <input>.csv <output>.png`
 
+
 # Additional Reading
 The bachelor's thesis about this package is a little outdated (and based on ROS1), but can be found [here](https://www.ci.ovgu.de/Students.html) (or ask in the swarmlab).
 
+
 # Bugs
-TODO bugs
+*TODO** bugs
