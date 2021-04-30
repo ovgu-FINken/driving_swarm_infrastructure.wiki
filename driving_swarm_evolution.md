@@ -16,6 +16,8 @@ It can not (yet):
 - Do real / hybrid evaluation (real and simulated robots)
 - Do empirical evaluation, as evaluation is only done once (which is problematic but will be fixed in the `main`-branch)
 
+TODO screenshot plot + behaviour with arrows
+
 # Setup
 - Setup ROS2 and Gazebo
 - Install additional python dependencies with `sudo apt install python3-deap` or `pip3 install deap`
