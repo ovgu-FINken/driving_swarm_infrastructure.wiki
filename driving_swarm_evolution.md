@@ -107,7 +107,7 @@ This is still completely unsupported, but planned for the future.
 # Launch-Files, Nodes and Scripts
 
 ## Launch-Files
-![launchfiles-graph](launchfiles.mmd.svg)
+![launchfiles-graph](https://github.com/ovgu-FINken/driving_swarm_evolution/blob/22967cb996ff8677fecad36a14a32758ca21bac5/launchfiles.mmd.svg)
 
 - **multi_bots**: launches multiple Gazebo instances with an arena with multiple bots each
   - **arena**: launches Gazebo with an arena-setup
