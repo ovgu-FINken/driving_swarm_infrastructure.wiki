@@ -1,27 +1,137 @@
 # Description
 [Link to the repository](https://github.com/ovgu-FINken/driving_swarm_evolution)
 
-`driving_swarm_evolution` is a package for using evolutionary algorithms (EA) and evolutionary robotics (ER) to evolve controllers for turtlebots.
-It provides different types of controllers (Finite-State-Machines , ...).
-Specifics ot the EA can be customised by implementing the necessary interfaces.
+This ROS2 package provides a general framework for working with evolutionary algorithms / robotics.
+It also includes a reference implementation using finite-state machines as the genome / robot controller model.
 
-**TODO**
+This code / package can:
+
+- Work on ROS2 and with python3 (yay!)
+- Use ROS2-nodes for simulated evolution (for robots and in specific for turtlebots)
+- Use custom fitness-functions, representation models etc. by swapping out the respective nodes (`fit_fun_*`, `fsm_eval`, etc.)
+- Backup stats and a hall of fame of individuals
+
+It can not (yet):
+
+- Do real / hybrid evaluation (real and simulated robots)
+- Do empirical evaluation, as evaluation is only done once (which is problematic but will be fixed in the `main`-branch)
 
 # Setup
+- Setup ROS2 and Gazebo
+- Install additional python dependencies with `sudo apt install python3-deap` or `pip3 install deap`
+- For `stat_plot.py` install dependencies with `pip3 install seaborn pandas`
+- `git clone <this repository>`, `colcon build` and `source install/setup.bash` / `setup-workspace.sh` for docker
+
+## With the docker development image
+For easy setup and development with docker use [this repository](https://github.com/ovgu-FINken/driving_swarm_docker)
+
+1. Start the [driving_swarm_docker](https://github.com/ovgu-FINken/driving_swarm_docker) development image:
+   ```
+   docker run --name ros-development -d -h rosdev \
+     --device=/dev/dri \
+     -p 127.0.0.1:1800:1800 \
+     -p 127.0.0.1:1900:1900 \
+     -p 127.0.0.1:5900:5900 \
+     -v "$PWD:/home/docker/workspace/src/driving_swarm_evolution" \
+     ovgudrivingswarm/development
+   ```
+2. Go to the Theia IDE (http://localhost:1900)
+     
+If you're developing locally (without Theia), you can run the evolution stack headlessly (i.e. without GUI) with the following command:
+```
+docker run --rm --name dsevolution -h dsevolution --device=/dev/dri \
+     -v "$PWD/workspace/src/driving_swarm_evolution:/home/docker/workspace" \
+     ovgudrivingswarm/turtlebot \
+```
 
 # Usage
+- Run `ros2 launch driving_swarm_evolution multi_bots.launch.py num_worlds:=X num_bots:=Y file_world:=arena_empty.world`
+  - This spawns `X` worlds with the `arena_empty.world`-world (from this package)
+  - Also spawns `Y` turtlebot3-models in each world, by default in the namespace `/<hostname>_X/bookturtle_Y`
+- Run `ros2 launch driving_swarm_evolution multi_eval.launch.py num_worlds:=X num_bots:=Y file_eval:=fsm_eval.launch.py`
+  - This creates `X` times `Y` sets of evaluation nodes (with the same namespaces as from `multi_bots`) with `fsm_eval.launch.py`
+  - This also starts the file defined with `file_exec_launch:=<>` for executing the model, by default `basic_4.launch.py`
+<!-- TODO rework to dist_ea.launch.py + framework rework-->
+- Finally run `ros2 launch driving_swarm_evolution fsm_ea.launch.py` for launching the distributed evolutionary algorithm manager
+  - Evaluation targets are defined in `config/eval_targets.json`, all available are used upon launching
+  - Make sure that the fitness function in `config/fsm_template.json` is correct and already started by `multi_eval` with `file_fit_launch:=<>`
+- Look for logs in `rqt`
+- Observe the results and generate fitness graphs with `stats/stat_plot.py` by calling it with `python3 stat_plot.py <input>.csv <output>.png`
 
-# Tweak-Development
+<!-- TODO dist_ea -->
+## Defaults and Runtime
+- Default settings for Gazebo-worlds in the `<>.world`-file are a step-size (`step_size`) of 0.001 and an amount of iterations (`iters`) of 150
+- The provided worlds set `step_size` to 0.005 and let `iters` set to 150 - in our testing this seems rather stable and about 4x the default speed
+- General default values for the launch-files can be viewed with `ros2 launch driving_swarm_evolution <>.launch.py --show-args`
+- A full run of a default `fsm_ea.launch.py` (100 generations, population size of 30, 15 offspring) on an Intel Core i7-8550U-Notebook with an evaluation time of 60s takes about 2.5h
 
-# Development
+# Development and Extending
+This package can be extended by adding your own evolution classes / functions (which mutate & recombine genomes),
+fitness function nodes (which rate the fitness of individuals) and evaluation nodes (which control everything from execution to calling the fitness etc. for evaluation)
+
+<!-- TODO add correct class information - potentially no start_genome -->
+## Using your own evolution functions
+The evolver is a simple Python class that must be named `Evolver` and contain the methods
+`start_genome()`, `mutate(self, individual)` and `recombine(self, a, b)`:
+
+## Using your own fitness function / node
+The fitness function will need to subscribe to ROS topics from the robot's sensors, so it needs to be a node.
+Information can be accessed through services or topics, in the case of `fsm_eval` it is reset and accessed via services (reset for restarting the evaluation).
+
+## Using your own evaluation nodes
+The evaluation node sets up the environment for fitness evaluation and controls the behaviour of the targets based on the genome.
+
+For writing your own evaluation node (and using it with `dist_ea`), you have to implement the three services `fit_eval` (start evaluation),
+`fit_status` (get the current status and fitness) and `fit_reset` (reset both evaluation and bot) with their respective service-types (check the wiki or the `fsm_eval` source).
+Expected here is that after calling `fit_eval` the evaluation gets started, then does not exceed `time_timeout` in `dist_ea` (by default 60s)
+and the implemented status responses are:
+- "WAIT" - Waiting for first instruction (unoccupied)
+- "PROG" - In progress, evaluating
+- "DONE" - Evaluation was successful
+- "FAIL" - Evaluation was not successful
+- "REST" - Evaluation has been reset, but not fully (still occupied)
+
+<!-- TODO eval_targets -> class? -->
+## Using hardware bots / turtlebots instead of simulated ones
+This is still completely unsupported, but planned for the future.
+`eval_targets.json` contains information about the type of target (simulated or not), `fsm_eval` currently exits with "FAIL" if a real bot is the target.
+
+
+<!-- TODO dist_ea more general + remove fsm_evolver -->
+# Launch-Files, Nodes and Scripts
+
+## Launch-Files
+![launchfiles-graph](launchfiles.mmd.svg)
+
+- **multi_bots**: launches multiple Gazebo instances with an arena with multiple bots each
+  - **arena**: launches Gazebo with an arena-setup
+  - **multi_spawn** launches `spawn_with_remap` for spawning multiple bots
+- **multi_eval**: launches multiple sets of evaluation launch files 
+  - **fsm_eval**: launches a finite-state machine evaluator based on a behaviour definition and a fitness function, that can then be used by `dist_ea` 
+    - **basic_4**: launches a group of behaviour-launch-files (for `fsm-eval`), based on 4 `basic_drive`-nodes (forward, backward, left, right)
+      - **basic_drive**: launches a `basic_drive` node 
+    - **fit_fun_generic**: a generic fitness function launch file (by default `fit_fun_driver`)
+- **fsm_ea**: run & manage the evolutionary algorithm for finite-state machines by using `fsm_evolver` with `dist_ea` (soon deprecated)
+  - **dist_ea**: launches `dist_ea`, the evolutionary algorithm manager, for calling mutation & recombination functions and fitness evaluation services
+- **test_eval**: launches `test_eval` for testing a genome by calling fitness evaluation services
+
+## Nodes
+- **spawn_with_remap**: Node for spawning a sdf-model with tf-remaps
+- **fsm_eval**: Node for starting, controlling and resetting the evaluation process for finite-state machines, also executes the controller model (FSMs)
+- **fit_fun_\***: Nodes for evaluating fitness based on sensor data / other topics, provide start, stop and status service functions
+  - **fit_fun_driver**: Node that evaluates fitness based on laser scan and odometry data with `f = distance - 2*t_collision`
+  - **fit_fun_gate**: Node that evaluates fitness for a gate-passing situation based on laser scan, odometry data and gazebo position data with `f = distance - 2*t_collision`
+- **fsm_vars**: Node that publishes variables for state machine transitions for `fsm_eval`, like aggregated distance values (like generic "front distance")
+- **basic_drive**: Node that executes a behaviour definition for a combination of linear / angular velocities of a bot (publishes on `/cmd_vel`)
+- **dist_ea**: Node that executes a distributed evolutionary algorithm, the genome is based on a template file, evaluation targets are read from a config file
+- **fsm_evolver**: Node that provides service calls for creation, recombination and mutation of genomes (`gen_create` and `gen_repro`)
+- **test_eval**: Node for testing a backed-up genome, calling the respective `fit_eval` etc. services
+
+## Scripts
+- **stat_plot.py**: Plots a fitness over generations graph for the generated `<timestamp>.csv`-files (by `dist_ea`) `python3 stat_plot.py <input>.csv <output>.png`
+
+# Additional Reading
+The bachelor's thesis about this package is a little outdated (and based on ROS1), but can be found [here](https://www.ci.ovgu.de/Students.html) (or ask in the swarmlab).
 
 # Bugs
-
-TODO:
-- explain motivation / description of package
-- dependencies
-- setup
-- usage
-- tweaking development (own fitness etc.)
-- fullon new type of evolution -development
-- bugs
+TODO bugs
