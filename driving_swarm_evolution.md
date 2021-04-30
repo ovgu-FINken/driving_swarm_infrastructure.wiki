@@ -118,7 +118,7 @@ This is still completely unsupported, but planned for the future.
       - **basic_drive**: launches a `basic_drive` node 
     - **fit_fun_generic**: a generic fitness function launch file (by default `fit_fun_driver`)
 - **fsm_ea**: run & manage the evolutionary algorithm for finite-state machines by using `fsm_evolver` with `dist_ea` (soon deprecated)
-  - **dist_ea**: launches `dist_ea`, the evolutionary algorithm manager, for calling mutation & recombination functions and fitness evaluation services
+  - **dist_ea**: launches `dist_ea`, the evolutionary algorithm manager
 - **test_eval**: launches `test_eval` for testing a genome by calling fitness evaluation services
 
 ## Nodes
