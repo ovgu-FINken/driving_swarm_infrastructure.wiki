@@ -8,6 +8,7 @@ This code / package can:
 
 - Work on ROS2 and with python3 (yay!)
 - Use ROS2-nodes for simulated evolution (for robots and in specific for turtlebots)
+- Do basic empirical evaluation, as re-evaluation is based on fitness and genome age
 - Use custom fitness-functions, representation models etc. by swapping out the respective nodes (`fit_fun_*`, `fsm_eval`, etc.)
 - Backup stats and a hall of fame of individuals
 
@@ -111,10 +112,10 @@ This is still completely unsupported, but planned for the future.
 All launch-files have the parameter `namespace:=/<hostname>` for setting the namespace of launched nodes / included launch-files.
 
 ### **multi_bots**
-Launches multiple Gazebo instances with a world with multiple bots / sdf-models each
+Launches multiple Gazebo instances with a world with multiple bots / sdf-models each:
   
 #### **arena**
-Launches Gazebo with a specified world in a specified namespace (with a specified port)
+Launches Gazebo with a specified world in a specified namespace (with a specified port):
 - `port_gazebo:=11346` - port for launching gazebo-instances
 - `gui:=false` - whether or not gui is supposed to be launched
 - `use_sim_time:=false` - whether gazbo should use simulated time
@@ -130,7 +131,7 @@ Launches multiple sets of evaluation launch files
 Launches a finite-state machine evaluator based on a behaviour definition and a fitness function, that can then be used by `dist_ea` 
 
 #### **basic_4**
-Launches a group of behaviour-launch-files (for `fsm-eval`) based on 4 `basic_drive`-launches (forward, backward, left, right)
+Launches a group of behaviour-launch-files (for `fsm-eval`) based on 4 `basic_drive`-launches (forward, backward, left, right):
 
 - `time_cycle:=0.01` - time inbetween controlling cycles (looking for obstacles, publishing velocity)
 - `vel_linear_front:=0.2` - sets front velocity for `basic_drive_front`
@@ -145,16 +146,39 @@ The launch-file **basic_drive** launches a `basic_drive` node with:
 -`vel_linear:=0.0` - linear velocity
 - `vel_angular:=0.0` - angular velocity (for turtlebot3 positive angular = turn left)
 - `index_obstacle:=0` - index for the obstacle value in the scan-array
-- `TODO`
+- `dist_obstacle:=0.25` - distance for which an obstacle is registered
+- `num_obstacle_med:=3` - number of scan-values to median over for obstacle detection
 
 #### **fit_fun_generic**
-A generic fitness function launch file (by default `fit_fun_driver`)
+A generic fitness function launch file (by default `fit_fun_driver`):
+
+- `time_cycle:=0.01` - time inbetween controlling cycles in s
+- `file_fit_exec:=fit_fun_driver.py` - path to fitness executable / node
+- `val_penalty:=0.1` - set base penalty (currently unused by `fit_fun_driver` and `fit_fun_gate`
 
 ### **fsm_ea** - **TODO** remove when replaced
-Run & manage the evolutionary algorithm for finite-state machines by using `fsm_evolver` with `dist_ea` (soon deprecated)
+Run & manage the evolutionary algorithm for finite-state machines by using `fsm_evolver` (soon deprecated) with `dist_ea`:
+
+- `file_ea_launch:=dist_ea.launch.py` - path to ea launch-file
+- **all dist_ea parameters** (c.f. below)
+- `enable_long_bool:=false` - enables complex expressions for transitions (not implemented yet)
+- `num_transitions_creation:=4` - number of transitions during creation
+- `max_transitions:=10` - maximum number of transitions for FSM
+- `max_transitions_same:=10` - maximum number of same node-to-node transitions
+- `prob_crossover:=0.25` - probability for crossover
+- `prob_mutation:=0.25` - probability for mutation
+- `ratio_mutation_atomic:=0.5` - ratio of atomic to altering mutations (0.5 = 50/50 to do atomic / altering mutations)
+- `mode_genome_repair:=random` - mode for genome repairs (can be random and levels)
 
 #### **dist_ea**
-Launches `dist_ea`, the evolutionary algorithm manager
+Launches `dist_ea`, the evolutionary algorithm manager:
+
+- `time_query:=5` - query time interval for the evaluation node in s
+- `num_generations:=100` - number of generations
+- `num_population:=30` - number of individuals in population
+- `num_tournament:=2` - number of selection tournament participants
+- `ratio_offspring:=0.5` - ratio of offspring to population (0.5 = half population size)
+- `num_re_eval:=3` - number of re-evaluations per generation
 
 ### **test_eval**
 Launches `test_eval` for testing a genome by calling fitness evaluation services
