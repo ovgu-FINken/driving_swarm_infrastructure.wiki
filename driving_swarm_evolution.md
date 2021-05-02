@@ -106,9 +106,8 @@ This is still completely unsupported, but planned for the future.
 `eval_targets.json` contains information about the type of target (simulated or not), `fsm_eval` currently exits with "FAIL" if a real bot is the target.
 
 
-<!-- TODO dist_ea more general + remove fsm_evolver -->
 # Launch-Files, Nodes and Scripts
-**TODO** more in-depth with all parameters etc.
+**TODO** remove fsm_evolver etc. when deprecated
 ## Launch-Files
 ![launchfiles-graph](https://github.com/ovgu-FINken/driving_swarm_evolution/blob/22967cb996ff8677fecad36a14a32758ca21bac5/launchfiles.mmd.svg)
 
@@ -138,7 +137,7 @@ Launches Gazebo with a specified world in a specified namespace (with a specifie
 - `file_world:=arena_empty.world ` - file name of world for gazebo launch
 
 #### **multi_spawn**
-Launches `spawn_with_remap` for spawning multiple bots:
+Launches `spawn_with_remap` and `robot_state_publisher` for spawning multiple bots:
 
 - `port_gazebo:=11346` - port for the gazebo-instance
 - `num_bots:=1` - declare number of launched bots
@@ -149,8 +148,6 @@ Launches `spawn_with_remap` for spawning multiple bots:
 - `list_pos_x:=-1.0` - list of x positions (multiples for multiple models), separated by spaces
 - `list_pos_y:=1.0` - list of positions (multiples for multiple models), separated by spaces
 - `list_pos_z:=0.0` - list of positions (multiples for multiple models), separated by spaces
-
-It launches the nodes `
 
 ### **multi_eval**
 Launches multiple sets of evaluation launch files:
@@ -224,20 +221,78 @@ Launches `dist_ea`, the evolutionary algorithm manager:
 - `num_re_eval:=3` - number of re-evaluations per generation
 
 ### **test_eval**
-Launches `test_eval` for testing a genome by calling fitness evaluation services.
+Launches `test_eval` for testing a genome by calling fitness evaluation services:
 Only has the 'namespace'-parameter.
 
 ## Nodes
-- **spawn_with_remap**: Node for spawning a sdf-model with tf-remaps
-- **fsm_eval**: Node for starting, controlling and resetting the evaluation process for finite-state machines, also executes the controller model (FSMs)
-- **fit_fun_\***: Nodes for evaluating fitness based on sensor data / other topics, provide start, stop and status service functions
-  - **fit_fun_driver**: Node that evaluates fitness based on laser scan and odometry data with `f = distance - 2*t_collision`
-  - **fit_fun_gate**: Node that evaluates fitness for a gate-passing situation based on laser scan, odometry data and gazebo position data with `f = distance - 2*t_collision`
-- **fsm_vars**: Node that publishes variables for state machine transitions for `fsm_eval`, like aggregated distance values (like generic "front distance")
-- **basic_drive**: Node that executes a behaviour definition for a combination of linear / angular velocities of a bot (publishes on `/cmd_vel`)
-- **dist_ea**: Node that executes a distributed evolutionary algorithm, the genome is based on a template file, evaluation targets are read from a config file
-- **fsm_evolver**: Node that provides service calls for creation, recombination and mutation of genomes (`gen_create` and `gen_repro`)
-- **test_eval**: Node for testing a backed-up genome, calling the respective `fit_eval` etc. services
+**TODO** update to newer work
+### **spawn_with_remap**
+Node for spawning a sdf-model with tf-remaps to the specified namespace (can be called with `--help` for more info).
+
+### **fsm_eval**
+Node for starting, controlling and resetting the evaluation process for finite-state machines, also executes the controller model.
+
+Services:
+- `<space_gazebo>/fit_eval` (`FitEval`): Start evaluation with a supplied mode (e.g. "fsm") and the genome as stringified json - returns a triple (fitness, status, message)
+- `<space_gazebo>/fit_status` (`FitStatus`): Return current triple (fitness, status, message)
+- `<space_gazebo>/fit_reset` (`DataCall`): Call reset of the robot with data string from `eval_targets.json` (for now only simulated works)
+
+The controller model is executed via the `driving_swarm_evolution.fsm` module, evaluation of transition expressions for now with `eval()` (soon deprecated).
+
+### **fit_fun_\***
+Nodes for evaluating fitness based on sensor data / other topics, provide start, stop and status service functions.
+
+Services:
+- `/start` (`SetBool`): Start fitness evaluation (bool for resetting)
+- `/status` (`FitFunStatus`): Return fitness float
+- `/stop` (`Empty`): Stop evaluation (soon deprecated)
+
+Implemented:
+- **fit_fun_driver**: Fitness based on laser scan and odometry data with `f = distance - t_collision`
+- **fit_fun_gate**: Fitness for a gate-passing situation based on laser scan, odometry data and gazebo position data with `f = distance - t_collision + gate_bonus`
+  - `gate_bonus` is calculated as a linearly decreasing bonus, resetting on gate-passing
+
+### **fsm_vars**
+Node that publishes variables for state machine transitions for `fsm_eval`, like aggregated distance values (like generic "front distance").
+
+Publishers:
+- `/fsm_vars` (`String`): String with all information in json
+
+Services:
+- `/reset` (`Empty`): Reset all variables to 0
+
+### **basic_drive**
+Node that executes a behaviour definition for a combination of linear / angular velocities of a bot (publishes on `/cmd_vel`)
+
+Services:
+- `/start` (`DataCall`): Start publishing on `/cmd_vel` and scanning for obstacles
+- `/stop` (`DataCall`): Stop publishing and scanning
+
+Stops publishing if it detects an obstacle (on the set index for the scan-msg array).
+
+### **dist_ea**
+Node that executes a distributed evolutionary algorithm, the genome is based on a template file, evaluation targets are read from a config file.
+
+Services:
+- Planned for calling to run an evaluation
+
+For now only script-style usage is supported (launch and execute automatically).
+
+### **fsm_evolver**
+Node that provides service calls for creation, recombination and mutation of genomes, soon deprecated.
+
+Parameters:
+- `file_template` - file path for genome template
+- `file_expression` - file path for expression template (what variables with boundaries)
+- Parameters for creation / reproduction (c.f. launch-files `fsm_ea`)
+
+Services:
+- `/gen_create` (`DataReqInt`): Create `int` genomes, based on template and expressions
+- `/gen_repro` (`DataExchange`): Reproduce (recombine and mutate) the supplied, serialised json genomes and return
+
+### **test_eval**
+Node for testing a backed-up genome, calling the respective `fit_eval` etc. services.
+Uses a file named `test_candidate.json` in `driving_swarm_evolution/config/`.
 
 ## Scripts
 - **stat_plot.py**: Plots a fitness over generations graph for the generated `<timestamp>.csv`-files (by `dist_ea`) `python3 stat_plot.py <input>.csv <output>.png`
