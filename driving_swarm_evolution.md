@@ -125,14 +125,10 @@ Launches multiple Gazebo instances (with a world) with multiple spawned bots / s
 - `port_increase:=10` - port increase for each gazebo / world spawned
 - `num_worlds:=1` - number of gazebo / worlds to be spawned
 - `file_arena_launch:=arena.launch.py` - path to arena launch-file
-- `num_bots:=1` - number of bots to be spawned
-- `name_bots_base:=bookturtle` - base robot name (therefore `<base_name>_X` as the name
 - `file_spawn_launch:=multi_spawn.launch.py` - path to spawn launch-file
-- `file_model:=<turtlebot3_gazebo>/models/turtlebot3_burger/model.sdf` - path to robot model
-- `list_pos_x:=-1.0` - list of x positions (multiples for multiple models), separated by spaces
-- `list_pos_y:=1.0` - list of positions (multiples for multiple models), separated by spaces
-- `list_pos_z:=0.0` - list of positions (multiples for multiple models), separated by spaces
+- **all multi_spawn parameters**
 
+Instances are spawned in `/<name>_X/<name_bots_base>_Y` where X is the number of the instance and Y the number of the bot.
 
 #### **arena**
 Launches Gazebo with a specified world in a specified namespace (with a specified port):
@@ -142,10 +138,31 @@ Launches Gazebo with a specified world in a specified namespace (with a specifie
 - `file_world:=arena_empty.world ` - file name of world for gazebo launch
 
 #### **multi_spawn**
-Launches `spawn_with_remap` for spawning multiple bots
+Launches `spawn_with_remap` for spawning multiple bots:
+
+- `port_gazebo:=11346` - port for the gazebo-instance
+- `num_bots:=1` - declare number of launched bots
+- `name_bots_base:=bookturtle` - base name for turtlebot-namespaces
+- `name_spawn_pkg:=driving_swarm_evolution` - package for spawning node (soon deprecated)
+- `file_spawn_exec:=spawn_with_remap.py` - file for spawning node executable
+- `file_model:=turtlebot3` - name for model in gazebos database
+- `list_pos_x:=-1.0` - list of x positions (multiples for multiple models), separated by spaces
+- `list_pos_y:=1.0` - list of positions (multiples for multiple models), separated by spaces
+- `list_pos_z:=0.0` - list of positions (multiples for multiple models), separated by spaces
+
+It launches the nodes `
 
 ### **multi_eval**
-Launches multiple sets of evaluation launch files 
+Launches multiple sets of evaluation launch files:
+
+- `time_cycle:=0.01` - time inbetween controlling cycles in s
+- `num_worlds:=1` - number of worlds to be spawned
+- `num_bots:=1` - number of bots to be spawned
+- `name_bots_base:=bookturtle` - base robot name for naformespaces
+- `file_eval_launch:=fsm_eval.launch.py` - path to evaluation launch-file
+- `file_behav_launch:=basic_4.launch.py` - path to behaviour launch-file
+- `file_fit_launch:=fit_fun_generic.launch.py` - path to fitness launch-file
+- `val_penalty:=0.1` - set base penalty (for `fit_fun_generic`)
 
 ####**fsm_eval**
 Launches a finite-state machine evaluator based on a behaviour definition and a fitness function, that can then be used by `dist_ea`:
@@ -207,7 +224,8 @@ Launches `dist_ea`, the evolutionary algorithm manager:
 - `num_re_eval:=3` - number of re-evaluations per generation
 
 ### **test_eval**
-Launches `test_eval` for testing a genome by calling fitness evaluation services
+Launches `test_eval` for testing a genome by calling fitness evaluation services.
+Only has the 'namespace'-parameter.
 
 ## Nodes
 - **spawn_with_remap**: Node for spawning a sdf-model with tf-remaps
