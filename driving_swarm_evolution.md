@@ -14,7 +14,6 @@ This code / package can:
 It can not (yet):
 
 - Do real / hybrid evaluation (real and simulated robots)
-- Do empirical evaluation, as evaluation is only done once (which is problematic but will be fixed in the `main`-branch)
 
 **TODO** screenshot plot + behaviour with arrows
 
