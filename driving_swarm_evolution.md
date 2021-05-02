@@ -71,21 +71,163 @@ docker run --rm --name dsevolution -h dsevolution --device=/dev/dri \
 - General default values for the launch-files can be viewed with `ros2 launch driving_swarm_evolution <>.launch.py --show-args`
 - A full run of a default `fsm_ea.launch.py` (100 generations, population size of 30, 15 offspring) on an Intel Core i7-8550U-Notebook with an evaluation time of 60s takes about 2.5h
 
+### Configuring start genome & general values
+**TODO finalise**
+```json
+{
+	"variables": [
+		{
+			"name": "dist_front",
+			"type": "number",
+			"min": 0.0,
+			"val": 0.1,
+			"max": 5.0,
+			"weight": 1
+		}
+		// ...
+	],
+	"transition_evolver_weights": {
+		"values": 2,
+		"order": 0.2,
+		"operators": 0.2,
+		"logic": 0.6,
+		"add": {
+			"dist_front": 0.1
+		},
+		"remove": {
+			"dist_front": 0.05
+		}
+	},
+	"states": [
+		{
+			"id": 0,
+			"name": "basic_drive_front",
+  			"transitions": [
+				{
+					"condition": "true",
+					"to": 0
+				}
+			]
+		},
+		// ...
+	]
+}
+```
+The configuration file can be imported to python with `import driving_swarm_evolution.config`. 
 
 # Development and Extending
 This package can be extended by adding your own evolution classes / functions (which mutate & recombine genomes),
 fitness function nodes (which rate the fitness of individuals) and evaluation nodes (which control everything from execution to calling the fitness etc. for evaluation)
 
-**TODO** add code-examples
+**TODO** finalise examples
 
 <!-- TODO add correct class information - potentially no start_genome -->
 ## Using your own evolution functions
 The evolver is a simple Python class that must be named `Evolver` and contain the methods
 `start_genome()`, `mutate(self, individual)` and `recombine(self, a, b)`:
 
+```python
+import driving_swarm_evolution.config
+class Evolver:
+	def start_genome(self):
+		# TODO: get the start genome from the configuration (or by using default values)
+		return config.states
+	def mutate(self, individual):
+		# TODO: mutate the individual
+		return individual
+	def recombine(self, a, b):
+		# TODO: recombine the individuals
+		return a
+```
+
 ## Using your own fitness function / node
 The fitness function will need to subscribe to ROS topics from the robot's sensors, so it needs to be a node.
 Information can be accessed through services or topics, in the case of `fsm_eval` it is reset and accessed via services (reset for restarting the evaluation).
+
+
+**TODO** finalise example
+
+```python
+#!/usr/bin/env python3
+class MyFitnessFunction(Node):
+	def __init__(self):
+		super().__init__("fitness_function")
+		self.name = self.get_name()
+		self.params = {}
+
+		self.params["time_cycle"] = self.declare_parameter("time_cycle", 0.1).value
+		# TODO: declare additional parameters
+
+        self.sensor_qos = QoSPresetProfiles.SENSOR_DATA.value
+		self.scan_subscription = self.create_subscription(LaserScan, "scan", self.scan_handler, self.sensor_qos)
+		self.odom_subscription = self.create_subscription(Odometry, "odom", self.odom_handler, self.sensor_qos)
+        # TODO: subscribe to the required topics
+
+		self.reset()
+        self.running = False
+		self.start_service = self.create_service(SetBool, f"{self.name}/start", self.start)
+		self.status_service = self.create_service(FitFunStatus, f"{self.name}/status", self.status)
+		self.stop_service = self.create_service(Empty, f"{self.name}/stop", self.stop)
+
+	def reset(self):
+		self.fitness = 0.0
+		self.collision = False
+		# TODO: reset values
+
+	def start(self, req, resp):
+		if req.data: # FIXME: what does this indicate?
+			# clear timers, reset values & start a new fitness timer
+			self.stop(None, None)
+			self.reset()
+			self.fitness_timer = self.create_timer(self.params["time_cycle"], self.fitness_updater)
+		else:
+			self.reset()
+			# FIXME: what does this indicate?
+		self.running = True
+		resp.success = True
+		resp.message = f"Successfully started with reset: {req.data}"
+		return resp
+	def stop(self, req, resp):
+		if not self.running:
+			return resp
+		self.running = False
+		if self.fitness_timer:
+			self.fitness_timer.cancel()
+		# TODO: stop data collection, but don't reset any values that would be required to retrieve the fitness
+		# FIXME: what exactly needs to be stopped here?!
+		return resp
+	def status(self, req, resp):
+		resp.fitness = self.fitness
+		return resp
+
+	# TODO: handle messages from subscriptions
+	def scan_handler(self, msg):
+		if not self.running:
+			return
+		# TODO: use message data to update values
+		for val in msg.ranges:
+			if val != 0.0 and val <= 0.2:
+				self.collision = True
+				return
+	def odom_handler(self, msg):
+		if not self.running:
+			return
+		# TODO: use message data to update values
+
+	# TODO: use collected values to calculate fitness
+	def fitness_updater(self):
+		if not self.collision:
+			self.fitness += 1
+
+def main(args=sys.argv):
+	rclpy.init(args=args)
+	ff = MyFitnessFunction()
+	rclpy.spin(MyFitnessFunction)
+
+if __name__ == "__main__":
+	main()
+```
+
 
 ## Using your own evaluation nodes
 The evaluation node sets up the environment for fitness evaluation and controls the behaviour of the targets based on the genome.
