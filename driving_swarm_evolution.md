@@ -109,17 +109,56 @@ This is still completely unsupported, but planned for the future.
 ## Launch-Files
 ![launchfiles-graph](https://github.com/ovgu-FINken/driving_swarm_evolution/blob/22967cb996ff8677fecad36a14a32758ca21bac5/launchfiles.mmd.svg)
 
-- **multi_bots**: launches multiple Gazebo instances with an arena with multiple bots each
-  - **arena**: launches Gazebo with an arena-setup
-  - **multi_spawn** launches `spawn_with_remap` for spawning multiple bots
-- **multi_eval**: launches multiple sets of evaluation launch files 
-  - **fsm_eval**: launches a finite-state machine evaluator based on a behaviour definition and a fitness function, that can then be used by `dist_ea` 
-    - **basic_4**: launches a group of behaviour-launch-files (for `fsm-eval`), based on 4 `basic_drive`-nodes (forward, backward, left, right)
-      - **basic_drive**: launches a `basic_drive` node 
-    - **fit_fun_generic**: a generic fitness function launch file (by default `fit_fun_driver`)
-- **fsm_ea**: run & manage the evolutionary algorithm for finite-state machines by using `fsm_evolver` with `dist_ea` (soon deprecated)
-  - **dist_ea**: launches `dist_ea`, the evolutionary algorithm manager
-- **test_eval**: launches `test_eval` for testing a genome by calling fitness evaluation services
+All launch-files have the parameter `namespace:=/<hostname>` for setting the namespace of launched nodes / included launch-files.
+
+### **multi_bots**
+Launches multiple Gazebo instances with a world with multiple bots / sdf-models each
+  
+#### **arena**
+Launches Gazebo with a specified world in a specified namespace (with a specified port)
+- `port_gazebo:=11346` - port for launching gazebo-instances
+- `gui:=false` - whether or not gui is supposed to be launched
+- `use_sim_time:=false` - whether gazbo should use simulated time
+- `file_world:=arena_empty.world ` - file name of world for gazebo launch
+
+#### **multi_spawn**
+Launches `spawn_with_remap` for spawning multiple bots
+
+### **multi_eval**
+Launches multiple sets of evaluation launch files 
+
+####**fsm_eval**
+Launches a finite-state machine evaluator based on a behaviour definition and a fitness function, that can then be used by `dist_ea` 
+
+#### **basic_4**
+Launches a group of behaviour-launch-files (for `fsm-eval`) based on 4 `basic_drive`-launches (forward, backward, left, right)
+
+- `time_cycle:=0.01` - time inbetween controlling cycles (looking for obstacles, publishing velocity)
+- `vel_linear_front:=0.2` - sets front velocity for `basic_drive_front`
+- `vel_linear_back:=-0.2` - sets back velocity for `basic_drive_back`
+- `vel_angular_left:=-0.4` - sets angular velocity for `basic_drive_left`
+- `vel_angular_right:=-0.4` - sets angular velocity for `basic_drive_right`
+
+The launch-file **basic_drive** launches a `basic_drive` node with:
+
+- `name:=basic_stop`
+- `time_cycle:=0.01` - time inbetween controlling cycles (looking for obstacles, publishing velocity)
+-`vel_linear:=0.0` - linear velocity
+- `vel_angular:=0.0` - angular velocity (for turtlebot3 positive angular = turn left)
+- `index_obstacle:=0` - index for the obstacle value in the scan-array
+- `TODO`
+
+#### **fit_fun_generic**
+A generic fitness function launch file (by default `fit_fun_driver`)
+
+### **fsm_ea** - **TODO** remove when replaced
+Run & manage the evolutionary algorithm for finite-state machines by using `fsm_evolver` with `dist_ea` (soon deprecated)
+
+#### **dist_ea**
+Launches `dist_ea`, the evolutionary algorithm manager
+
+### **test_eval**
+Launches `test_eval` for testing a genome by calling fitness evaluation services
 
 ## Nodes
 - **spawn_with_remap**: Node for spawning a sdf-model with tf-remaps
