@@ -364,7 +364,12 @@ Launches `dist_ea`, the evolutionary algorithm manager:
 
 ### **test_eval**
 Launches `test_eval` for testing a genome by calling fitness evaluation services:
-Only has the 'namespace'-parameter.
+Has `file_test` for the genome file, `file_targets` for the evaluation targets file and uses it's namespace as the target namespace.
+
+### **test_fit**
+Launches `test_fit` for testing a fitness function (node) by calling it's services:
+Has `time_limit` and `time_factor` (for RTF > 1) for determining how long to evaluate fitness.
+`name_fit_fun` determines the name of the node to use.
 
 ## Nodes
 **TODO** update to newer work
@@ -435,6 +440,10 @@ Services:
 ### **test_eval**
 Node for testing a backed-up genome, calling the respective `fit_eval` etc. services.
 Uses a file named `test_candidate.json` in `driving_swarm_evolution/config/`.
+
+### **test_fit**
+Node for testing a fitness-function-node, calling the respective `start` etc. services.
+Based on a `time_limit` (with a `time_factor` for RTF > 1).
 
 ## Scripts
 - **stat_plot.py**: Plots a fitness over generations graph for the generated `<timestamp>.csv`-files (by `dist_ea`) `python3 stat_plot.py <input>.csv <output>.png`
