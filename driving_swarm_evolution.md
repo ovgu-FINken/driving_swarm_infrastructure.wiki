@@ -446,7 +446,8 @@ Node for testing a fitness-function-node, calling the respective `start` etc. se
 Based on a `time_limit` (with a `time_factor` for RTF > 1).
 
 ## Scripts
-- **stat_plot.py**: Plots a fitness over generations graph for the generated `<timestamp>.csv`-files (by `dist_ea`) `python3 stat_plot.py <input>.csv <output>.png`
+- **plot_stats.py**: Plots a fitness over generations graph for the generated `<timestamp>.csv`-files (by `dist_ea`) with `python3 plot_stats.py --input <input>.csv --output <output>.png`
+- **plot_fsm.py**: Plots a finite-state machine genome with the graphviz-language and the `dot`-tool with `python3 plot_fsm.py --input <input>.json --output <output>.png`
 
 
 # Additional Reading
