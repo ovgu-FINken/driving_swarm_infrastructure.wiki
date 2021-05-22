@@ -427,4 +427,10 @@ The bachelor's thesis about this package is a little outdated (and based on ROS1
 
 
 # Bugs
-*TODO** bugs
+
+## Performance-Based
+- Under too high system loads several bugs can occur:
+  - Nodes never returning system calls
+  - rclpy-Executors hav eproblems running consistently
+  - Others.
+  - Solution: Run fewer `num_worlds` / reduce system load
