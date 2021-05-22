@@ -64,7 +64,6 @@ docker run --rm --name dsevolution -h dsevolution --device=/dev/dri \
 - Look for logs in `rqt`
 - Observe the results and generate fitness graphs with `stats/stat_plot.py` by calling it with `python3 stat_plot.py <input>.csv <output>.png`
 
-<!-- TODO dist_ea -->
 ## Defaults and Runtime
 - Default settings for Gazebo-worlds in the `<>.world`-file are a step-size (`step_size`) of 0.001 and an amount of iterations (`iters`) of 150
 - The provided worlds set `step_size` to 0.005 and let `iters` set to 150 - in our testing this seems rather stable and about 4x the default speed
@@ -77,9 +76,12 @@ Update the `config.toml` file in the current working directory that will be used
 The configuration file can be imported to python with `from driving_swarm_evolution.config import config`. 
 
 ### Quick Launch
-To set the launch parameters in an easier way, create a `launch.toml` in the current working directory (`config` by default) like this:
+To set the launch parameters in an easier way, create a `rr.toml` in the current working directory (`config` by default) like this:
 
-```toml
+```nano
+
+```
+toml
 num_worlds = 2
 num_bots = 2
 world = "arena_empty.world"
