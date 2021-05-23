@@ -31,6 +31,8 @@ It can not (yet):
 ## With the docker development image
 For easy setup and development with docker use [this repository](https://github.com/ovgu-FINken/driving_swarm_docker)
 
+0. Clone the [driving_swarm_evolution](https://github.com/ovgu-FINken/driving_swarm_evolution) repository
+
 1. Start the [driving_swarm_docker](https://github.com/ovgu-FINken/driving_swarm_docker) development image:
    ```
    docker run --name ros-development -d -h rosdev \
@@ -70,6 +72,7 @@ docker run --rm --name dsevolution -h dsevolution --device=/dev/dri \
 - The provided worlds set `step_size` to 0.005 and let `iters` set to 150 - in our testing this seems rather stable and about 4x the default speed
 - General default values for the launch-files can be viewed with `ros2 launch driving_swarm_evolution <>.launch.py --show-args`
 - A full run of a default `fsm_ea.launch.py` (100 generations, population size of 30, 15 offspring) on an Intel Core i7-8550U-Notebook with an evaluation time of 60s takes about 2.5h
+- A full run on a more powerful server (Ryzen 3600X) takes about 30 minutes
 
 ### Configuration
 Update the `config.toml` file in the current working directory that will be used by the evolver, fitness function and evaluator, so the file contents depend fully on those components.
