@@ -79,7 +79,7 @@ Update the `config.toml` file in the current working directory that will be used
 
 The configuration file can be imported to python with `from driving_swarm_evolution.config import config`. 
 
-### Quick Launch and repeated evaluations
+### Quick Launch and Repeated Evaluations
 To set the launch parameters (and run multiple evaluations without interaction) in an easier way, you can use `runrepeat.py` from the `tools/`-folder. Create a `rr.toml`-file similar to this:
 
 ```toml
@@ -297,7 +297,7 @@ Launches multiple sets of evaluation launch files:
 - `file_fit_launch:=fit_fun_generic.launch.py` - path to fitness launch-file
 - `val_penalty:=0.1` - set base penalty (for `fit_fun_generic`)
 
-####**fsm_eval**
+#### **fsm_eval**
 Launches a finite-state machine evaluator based on a behaviour definition and a fitness function, that can then be used by `dist_ea`:
 
 - `time_cycle:=0.01` - time inbetween controlling cycles (for calling status functions)
@@ -349,7 +349,9 @@ Run & manage the evolutionary algorithm for finite-state machines by using `fsm_
 #### **dist_ea**
 Launches `dist_ea`, the evolutionary algorithm manager:
 
-- `time_query:=5` - query time interval for the evaluation node in s
+- `time_update:=5` - update time interval for the evaluation node in s
+- `time_service_timeout:=20` - timeout for service-calls
+- `time_timeout:=90` - timeout for evaluations
 - `num_generations:=100` - number of generations
 - `num_population:=30` - number of individuals in population
 - `num_tournament:=2` - number of selection tournament participants
@@ -439,10 +441,10 @@ Uses a file named `test_candidate.json` in `driving_swarm_evolution/config/`.
 Node for testing a fitness-function-node, calling the respective `start` etc. services.
 Based on a `time_limit` (with a `time_factor` for RTF > 1).
 
-## Scripts
+## Tools
 - **plot_stats.py**: Plots a fitness over generations graph for the generated `<timestamp>.csv`-files (by `dist_ea`) with `python3 plot_stats.py --input <input>.csv --output <output>.png`
 - **plot_fsm.py**: Plots a finite-state machine genome with the graphviz-language and the `dot`-tool with `python3 plot_fsm.py --input <input>.json --output <output>.png`
-
+- **runrepeat.py**: Repeatedly run commands from a formatted `.toml`-file (by default `rr.toml`) - for usage cf. [here](#quick-launch-and-repeated-evaluations)
 
 # Additional Reading
 The bachelor's thesis about this package is a little outdated (and based on ROS1), but can be found [here](https://www.ci.ovgu.de/Students.html) (or ask in the swarmlab).
