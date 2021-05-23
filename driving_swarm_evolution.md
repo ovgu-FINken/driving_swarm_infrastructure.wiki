@@ -17,6 +17,7 @@ This code / package can:
 
 It can not (yet):
 
+- Do multi-objective fitness (lacking `dist_ea`)
 - Do real / hybrid evaluation (real and simulated robots)
 
 **TODO** screenshot plot + behaviour with arrows
@@ -75,40 +76,57 @@ Update the `config.toml` file in the current working directory that will be used
 
 The configuration file can be imported to python with `from driving_swarm_evolution.config import config`. 
 
-### Quick Launch
-To set the launch parameters in an easier way, create a `rr.toml` in the current working directory (`config` by default) like this:
+### Quick Launch and repeated evaluations
+To set the launch parameters (and run multiple evaluations without interaction) in an easier way, you can use `runrepeat.py` from the `tools/`-folder. Create a `rr.toml`-file similar to this:
 
 ```nano
 
 ```
 toml
-num_worlds = 2
-num_bots = 2
-world = "arena_empty.world"
-evolver = "evolver.py"
-fitness = "fitness.py"
-evaluator = "evaluator.py"
+[parameters]
+time_poll_procs = 5.0
+time_sleep_runs = 5.0
+time_wait_cmd = 5.0
+time_wait_kill = 3.0
 
-[[launch]]
-package = "driving_swarm_evolution"
-launchfile = "multi_bots.launch.py"
-wait_for_match = ""
 
-[[launch]]
-package = "driving_swarm_evolution"
-launchfile = "multi_eval.launch.py"
-wait_for_match = ""
+[parameters.wildcards]
+input = { card = "[INPUT]" }
+output = { card = "[OUTPUT]" }
+options = { card = "[OPTIONS]", pre = "", op=":=", post = ""}
 
-[[launch]]
-package = "driving_swarm_evolution"
-launchfile = "fsm_ea.launch.py"
-wait_for_match = ""
+[[runs]]
 
-[[launch]]
-executable = "ros2"
+cmds = [
+	["ros2", "launch", "driving_swarm_evolution", "multi_bots.launch.py", "num_worlds:=2", "[OPTIONS]"],
+	["ros2", "launch", "driving_swarm_evolution", "multi_eval.launch.py", "num_worlds:=2", "[OPTIONS]"],
+	["ros2", "launch", "driving_swarm_evolution", "fsm_ea.launch.py", "[OPTIONS]"],
+]
+
+variations = [
+
+	[
+		{ options = { file_world = "arena_gate.world" } },
+		{ options = { file_fit_exec = "fit_fun_gate.py" } },
+		{ options = { num_population = 60 } },
+	],
+	[
+		{ options = { file_world = "arena_gate.world" } },
+		{ options = { file_fit_exec = "fit_fun_gate.py" } },
+		{ options = { num_population = 60 } },
+	],
+	[
+		{ options = { file_world = "arena_gate.world" } },
+		{ options = { file_fit_exec = "fit_fun_gate.py" } },
+		{ options = { num_population = 60 } },
+	],
+
+]
 ```
 
-You can run the evaluation using the specified launch files & parameters using `../launch/launch-from-toml.py launch.toml`
+You can run commands in general, but explicitly ros2 commands with `python3 runrepeat.py <file>.toml`.
+For introspection it is advisable to create a log-dir and use it with `--dir_logs <logs-dir>`.
+For further information run `python3 runrepeat.py --help` and look at `tools/runrepeat_template.toml` for default values.
 
 # Development and Extending
 This package can be extended by adding your own evolution classes / functions (which mutate & recombine genomes),
@@ -432,7 +450,8 @@ The bachelor's thesis about this package is a little outdated (and based on ROS1
 
 ## Performance-Based
 - Under too high system loads several bugs can occur:
-  - Nodes never returning system calls
-  - rclpy-Executors hav eproblems running consistently
+  - Nodes never return service calls
+  - rclpy-Executors have problems running consistently
   - Others.
-  - Solution: Run fewer `num_worlds` / reduce system load
+  - Symptom: Targets for `dist_ea` get lost one by one
+  - Solution: Run fewer `num_worlds` / reduce system load (up to 80% seems to work stable)
