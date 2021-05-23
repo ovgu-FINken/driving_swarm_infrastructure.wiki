@@ -241,8 +241,7 @@ and the implemented status responses are:
 This is still completely unsupported, but planned for the future.
 `eval_targets.json` contains information about the type of target (simulated or not), `fsm_eval` currently exits with "FAIL" if a real bot is the target.
 
-
-# Launch-Files, Nodes and Scripts
+# Launch-Files, Nodes and Tools
 **TODO** remove fsm_evolver etc. when deprecated
 ## Launch-Files
 ![launchfiles-graph](https://github.com/ovgu-FINken/driving_swarm_evolution/blob/22967cb996ff8677fecad36a14a32758ca21bac5/launchfiles.mmd.svg)
@@ -440,6 +439,17 @@ Uses a file named `test_candidate.json` in `driving_swarm_evolution/config/`.
 ### **test_fit**
 Node for testing a fitness-function-node, calling the respective `start` etc. services.
 Based on a `time_limit` (with a `time_factor` for RTF > 1).
+
+## Worlds
+- `arena_empty.world` - an empty 4 x 3 m arena
+- `arena_gate.world` - a 4 x 3 m arena with a passable gate in the middle
+- `*_test` - "test"-versions of the former worlds, with higher accuracy
+- `arena_box.world` - a world with a floating box (actor-collision-showcase-world)
+- `arena-door.world` - a gate world with an opening and closing sliding door
+
+### Actor-Collisions-Plugin
+For using the worlds with a moving actor you will have to build and install the ActorCollisions-Plugin (from [here](https://github.com/osrf/gazebo/tree/gazebo11/examples/plugins/actor_collisions)).
+This can be easily done using `tools/build_and_copy_actorcollisionsplugin.sh`.
 
 ## Tools
 - **plot_stats.py**: Plots a fitness over generations graph for the generated `<timestamp>.csv`-files (by `dist_ea`) with `python3 plot_stats.py --input <input>.csv --output <output>.png`
