@@ -82,10 +82,7 @@ The configuration file can be imported to python with `from driving_swarm_evolut
 ### Quick Launch and repeated evaluations
 To set the launch parameters (and run multiple evaluations without interaction) in an easier way, you can use `runrepeat.py` from the `tools/`-folder. Create a `rr.toml`-file similar to this:
 
-```nano
-
-```
-toml
+```toml
 [parameters]
 time_poll_procs = 5.0
 time_sleep_runs = 5.0
@@ -127,9 +124,11 @@ variations = [
 ]
 ```
 
-You can run commands in general, but explicitly ros2 commands with `python3 runrepeat.py <file>.toml`.
+You can run commands (in general) but also explicitly ros2 commands with `python3 runrepeat.py <file>.toml`.
 For introspection it is advisable to create a log-dir and use it with `--dir_logs <logs-dir>`.
 For further information run `python3 runrepeat.py --help` and look at `tools/runrepeat_template.toml` for default values.
+
+Running ros2-launch-file-commands only works if a node/launch-file actually terminates, for that you potentially have to set `on_exit=Shutdown()` on the respective `Node` in the launch-file, so that it shuts down the entire launch-file with it.
 
 # Development and Extending
 This package can be extended by adding your own evolution classes / functions (which mutate & recombine genomes),
