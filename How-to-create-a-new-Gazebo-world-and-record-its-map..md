@@ -1,4 +1,4 @@
-1. Open the terminal and start gazebo: `gazebo`
+1. Open the terminal and start gazebo: `$ gazebo`
 
 2. Create your world using [this tutorial](http://gazebosim.org/tutorials?tut=build_world) (with right click you can enter the model editor). Save the model with a descriptive 'Model Name' and use the following path for the 'Location':  `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/models/` .
 
