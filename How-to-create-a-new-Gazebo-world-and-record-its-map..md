@@ -70,7 +70,7 @@
 
 3. Build the driving_swarm_bringup package or your whole workspace.
 
-4. Run `ros2 launch map_creation_pkg any_world_single_robot.launch.py model_file_dir:=<absolute path to your .world file>`
+4. Run `ros2 launch map_creation_pkg any_world_single_robot.launch.py model_file:=<absolute path to your .world file>`
 
 5. As described in [this tutorial](https://emanual.robotis.com/docs/en/platform/turtlebot3/slam/) run the following commands in different terminals:
 `$ ros2 launch turtlebot3_cartographer cartographer.launch.py`
