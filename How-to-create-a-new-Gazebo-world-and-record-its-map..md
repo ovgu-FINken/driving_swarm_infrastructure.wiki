@@ -61,7 +61,7 @@
     <!-- This robot is just for recording the map later, you should delete it afterwards.
      Choose a pose for the robot that won't end up in another world's object -->
     <include>
-      <pose>-0.3 0.0 0 0 -0 0</pose>
+      <pose>-0.001 0.0 0 0 -0 0</pose>
       <uri>model://turtlebot3_burger</uri>
     </include>
 
