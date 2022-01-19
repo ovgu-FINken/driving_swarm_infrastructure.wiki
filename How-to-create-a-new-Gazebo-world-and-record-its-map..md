@@ -69,4 +69,14 @@
 </sdf>
 `
 
-3. 
+3. Build the driving_swarm_bringup package / you workspace.
+
+4. Run `ros2 launch map_creation_pkg any_world_single_robot.launch.py model_file_dir:=<absolute path to your .world file>`
+
+5. As described in this tutorial https://emanual.robotis.com/docs/en/platform/turtlebot3/slam/ run the following commands in different terminals:
+`$ ros2 launch turtlebot3_cartographer cartographer.launch.py`
+`$ ros2 run turtlebot3_teleop teleop_keyboard`
+
+6. Make sure to observe the simulation and the cartographer's output while steering the robot with your keyboard (you need to click into the terminal where the teleop package is running!)
+
+7. Save your map in this location: 
