@@ -13,7 +13,7 @@ This is also the home of all documentation and help for the **Driving Swarm**!
 - [driving_swarm_evolution - Evolutionary Algorithms with turtlebots](driving_swarm_evolution)
 
 # Simulation
-- [How to create a new Gazebo world and record its map.](How-to-create-a-new-Gazebo-world-and-record-its-map)
+- [How to create a new Gazebo world and record its map.](https://github.com/ovgu-FINken/driving_swarm_infrastructure/wiki/How-to-create-a-new-Gazebo-world-and-record-its-map.)
 
 # Real Robots
 - [Which Robots are ready for usage?](Working-robos)
