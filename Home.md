@@ -12,7 +12,10 @@ This is also the home of all documentation and help for the **Driving Swarm**!
 
 - [driving_swarm_evolution - Evolutionary Algorithms with turtlebots](driving_swarm_evolution)
 
-# Robots
+# Simulation
+- [How to create a new Gazebo world and record its map.](How-to-create-a-new-Gazebo-world-and-record-its-map)
+
+# Real Robots
 - [Which Robots are ready for usage?](Working-robos)
 - [How to record a map with a real Turtlebot?](Record-a-map-with-a-real-Turtlebot3)
 - [How to launch multiple real Turtlebots?](Launch-multiple-real-Turtlebots)
