@@ -1,6 +1,6 @@
 1. Open the terminal and start gazebo: `$ gazebo`
 
-2. Create your world using [this tutorial](http://gazebosim.org/tutorials?tut=build_world) (with right click you can enter the model editor). Save the model with a descriptive 'Model Name' and use the following path for the 'Location':  `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/models/` .
+2. Create your world using [this tutorial](http://gazebosim.org/tutorials?tut=build_world) (with right click you can enter the model editor). Save the model with a descriptive _Model Name_ and use the following path for the _Location_:  `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/models/` .
 
 3. The file you just saved is actually just a **model**, not yet a world. To make it available as a world for robots, create a file called '<Model_Name>.world' in `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/worlds/` . Paste the following text into the file, and insert your world's and model's name: 
 
