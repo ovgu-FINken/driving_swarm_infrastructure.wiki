@@ -30,17 +30,14 @@ $ ros2 launch map_creation_pkg any_world_single_robot.launch.py model_file:=<abs
 
 7. As described in [this tutorial](https://emanual.robotis.com/docs/en/platform/turtlebot3/slam/) run the following commands in different terminals:
 ```
-`$ ros2 launch turtlebot3_cartographer cartographer.launch.py`
-`$ ros2 run turtlebot3_teleop teleop_keyboard`
+$ ros2 launch turtlebot3_cartographer cartographer.launch.py
+$ ros2 run turtlebot3_teleop teleop_keyboard
 ``` 
+  Make sure to observe the simulation and the cartographer's output while steering the robot with your keyboard (you need to click into the terminal where the teleop node is running!).
 
-6. Make sure to observe the simulation and the cartographer's output while steering the robot with your keyboard (you need to click into the terminal where the teleop package is running!)
+8. After the map is complete save your map by running 
+```
+$ ros2 run nav2_map_server map_saver_cli -f ~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/maps/my_world
+``` with the world's _absolute directory_ and _name_.
 
-7. When the map is complete, save your map by running 
-`$ ros2 run nav2_map_server map_saver_cli -f ~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/maps/my_world` with your world's name and the complete absolute directory to the workspace.
-
-8. Reopen your world-file (see 3.) and delete the following lines:
-`  <include>`
-   `<pose>-0.3 0.0 0 0 -0 0</pose>`
-   `<uri>model://turtlebot3_burger</uri>`
-  `</include>`
+9. Reopen your world-file (see 3.) and delete the following lines you added in step 4.
