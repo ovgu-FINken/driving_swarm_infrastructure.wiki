@@ -13,11 +13,19 @@ A gazebo world contains one or many models. By default there are already other t
 
 3. Save your **world** as <my_world>.world in `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/worlds/`.
 
-4. Build the driving_swarm_bringup package or your whole workspace.
+4. You'll need a robot to move around to record a map: Reopen the world file in a text editor, insert the following lines (before </world> </sdf>), save and close:
+``` 
+    <include>
+      <pose>-0.001 0.0 0 0 -0 0</pose>
+      <uri>model://turtlebot3_burger</uri>
+    </include>
+``` 
 
-4. Run `$ ros2 launch map_creation_pkg any_world_single_robot.launch.py model_file:=<absolute path to your .world file>`
+5. Build the driving_swarm_bringup package or your whole workspace.
 
-5. As described in [this tutorial](https://emanual.robotis.com/docs/en/platform/turtlebot3/slam/) run the following commands in different terminals:
+6. Run `$ ros2 launch map_creation_pkg any_world_single_robot.launch.py model_file:=<absolute path to your .world file>`
+
+7. As described in [this tutorial](https://emanual.robotis.com/docs/en/platform/turtlebot3/slam/) run the following commands in different terminals:
 `$ ros2 launch turtlebot3_cartographer cartographer.launch.py`
 `$ ros2 run turtlebot3_teleop teleop_keyboard`
 
