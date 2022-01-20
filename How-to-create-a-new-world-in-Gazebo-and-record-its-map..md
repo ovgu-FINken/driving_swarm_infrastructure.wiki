@@ -2,18 +2,18 @@ A gazebo world contains one or many models. By default there are already other t
 
 1. Open the terminal and start gazebo: `$ gazebo`
 
-2. Create your world:
+2. Create your models / world:
     * inserting the simple building blocks on the top bar
     * inserting models from your computer or the gazebo database
     * build walls etc. using the Building Editor (see menu/Edit/Building Editor)
     * editing models using the Edit/Model Editor (see menu/Edit/Model Editor)
 
-See [this tutorial](http://gazebosim.org/tutorials?tut=build_world) for further information. Save the model with a descriptive _Model Name_ and use the following path for the _Location_:  `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/models/` .
+    See [this tutorial](http://gazebosim.org/tutorials?tut=build_world) for further information. 
+    If you created a new model, save the **model** with a descriptive _Model Name_ and use the following path for the _Location_:  `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/models/` and exit the Building or Model Editor. 
 
-3. ...'<Model_Name>.world' in `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/worlds/` . 
-.....
+3. Save your **world** as <my_world>.world in `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/worlds/`.
 
-3. Build the driving_swarm_bringup package or your whole workspace.
+4. Build the driving_swarm_bringup package or your whole workspace.
 
 4. Run `$ ros2 launch map_creation_pkg any_world_single_robot.launch.py model_file:=<absolute path to your .world file>`
 
