@@ -1,8 +1,14 @@
---- work in progress ---
+A gazebo world contains one or many models. By default there are already other things included (physics, light, ...). You'll need to create a model first and then save your world.
 
 1. Open the terminal and start gazebo: `$ gazebo`
 
-2. Create your world using [this tutorial](http://gazebosim.org/tutorials?tut=build_world) (with right click you can enter the model editor). Save the model with a descriptive _Model Name_ and use the following path for the _Location_:  `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/models/` .
+2. Create your world:
+* inserting the simple building blocks on the top bar
+* inserting models from your computer or the gazebo database
+* build walls etc. using the Building Editor (see menu/Edit/Building Editor)
+* editing models using the Edit/Model Editor (see menu/Edit/Model Editor)
+
+See [this tutorial](http://gazebosim.org/tutorials?tut=build_world) for further information. Save the model with a descriptive _Model Name_ and use the following path for the _Location_:  `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/models/` .
 
 3. ...'<Model_Name>.world' in `~/.../driving_swarm_infrastructure/src/driving_swarm_bringup/worlds/` . 
 .....
