@@ -21,6 +21,8 @@ A gazebo world contains one or many models. By default there are already other t
     </include>
 ``` 
 
+**Note**: If you use another position for the robot, you'll need to adjust the origin accordingly in the map's yaml file by adding up the x-values, and then the y-values respectively. 
+
 5. Build the driving_swarm_bringup package or your whole workspace.
 
 6. Run 
@@ -41,4 +43,4 @@ $ ros2 run nav2_map_server map_saver_cli -f ~/.../driving_swarm_infrastructure/s
 ```
 with the world's _absolute directory_ and _name_.
 
-9. Reopen your world-file (see 3.) and delete the following lines you added in step 4.
+9. Reopen your world-file (see 3.) and **delete** the following lines you added in step 4.
