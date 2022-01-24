@@ -43,4 +43,4 @@ $ ros2 run nav2_map_server map_saver_cli -f ~/.../driving_swarm_infrastructure/s
 ```
 with the world's _absolute directory_ and _name_.
 
-9. Reopen your world-file (see 3.) and **delete** the following lines you added in step 4.
+9. Reopen your world-file (see 3.) and **delete** the lines you added in step 4.
