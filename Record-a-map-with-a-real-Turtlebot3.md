@@ -5,7 +5,7 @@ However, for the Turtlebots in our DrivingSwarm the whole thing needs to be **na
 1. Choose a robot where the **IP is known to you** (e.g. 10.61.10.201). Put it into the arena and boot it. 
 
 2. To start the **cartographer** for this specific robot, run: <br>
-`ros2 launch map_creation_pkg cartographer.launch.py robot_name:=robot201`
+`ros2 launch map_creation_pkg cartographer_namespaced.launch.py robot_name:=robot201`
 
 3. To let the robot **move** around the arena, run: <br>
 `ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r __ns:=/robot201`
