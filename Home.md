@@ -11,6 +11,8 @@ This is also the home of all documentation and help for the **Driving Swarm**!
 # Packages
 
 - [driving_swarm_evolution - Evolutionary Algorithms with turtlebots](driving_swarm_evolution)
+- [trajectory_follower - follow a given trajectory with a controller](path_planning)
+- [trajectory_generator - generate a plan from the current position position to a goal pose](path_planning)
 
 # Simulation
 - [How to create a new Gazebo world and record its map.](https://github.com/ovgu-FINken/driving_swarm_infrastructure/wiki/How-to-create-a-new-Gazebo-world-and-record-its-map.)
