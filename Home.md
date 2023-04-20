@@ -18,10 +18,9 @@ This is also the home of all documentation and help for the **Driving Swarm**!
 - [How to create a new Gazebo world and record its map.](https://github.com/ovgu-FINken/driving_swarm_infrastructure/wiki/How-to-create-a-new-Gazebo-world-and-record-its-map.)
 
 # Real Robots
-- [Which Robots are ready for usage?](Working-robos)
+
 - [How to record a map with a real Turtlebot?](Record-a-map-with-a-real-Turtlebot3)
 - [How to launch multiple real Turtlebots?](Launch-multiple-real-Turtlebots)
-- [How to apply changes to the Turtlebot?](robot-release-Branch)
 
 # Help
 
