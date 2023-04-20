@@ -16,3 +16,6 @@ The trajectory follower is responsible for making a request to the planner, in c
 ## Trajectory Planner
 The planner is responsible for making a new plan. The simplest planner is the 'direct planner' which does not consider any obstacles but uses a vehicle model to compute a direct route from start to finish.
 Some other more complex planners are available as well.
+
+## Multi-Robot Planning
+Work in progress see [polygonal roadmaps](https://github.com/ovgu-FINken/polygonal_roadmaps) for implementation of the algorithm and the `driving_swarm_nav_graph` for use with driving swarm.
