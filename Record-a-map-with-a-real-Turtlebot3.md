@@ -13,12 +13,19 @@ However, for the Turtlebots in our DrivingSwarm the whole thing needs to be **na
 4. **After** you recorded everything that needs to be recorded, save the map by running: <br>
 `ros2 run nav2_map_server map_saver_cli -f ~/map --ros-args -r __ns:=/robot201`
 
+5. Give the map file a meaningful name and move it to the `src/driving_swarm_bringup/maps/`
+
 
 ## Create a gazebo world from the map
 
 To use a given scenario within a simulation, we can create a world file that is used by gazebo.
 The first step is to create a 3d-model from the map file.
 ```
-ros2 launch mapfromfile2gazebo.launch.py map_file:=YOURMAP
+ros2 launch map2gazebo mapfromfile2gazebo.launch.py map_file:=YOUR_MAP.yaml
 ```
+
+Then we need to create a gazebo model. Copy the `lndw2022` folder in `driving_swarm_bringup/models` and give it the same name as your map.
+Then, in the files, replace all instances of lndw2022 with the name of your map.
+
+Test to use a simulation with your map, and the simulated environment for your map to verify the results.
 
