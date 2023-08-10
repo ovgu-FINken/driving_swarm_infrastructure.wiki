@@ -13,7 +13,7 @@ However, for the Turtlebots in our DrivingSwarm the whole thing needs to be **na
 4. **After** you recorded everything that needs to be recorded, save the map by running: <br>
 `ros2 run nav2_map_server map_saver_cli -f ~/map --ros-args -r __ns:=/robot201`
 
-5. Give the map file a meaningful name and move it to the `src/driving_swarm_bringup/maps/`
+5. Give the map file a meaningful name and move it to the `src/driving_swarm_bringup/maps/` run `colcon build` to make it available.
 
 
 ## Create a gazebo world from the map
