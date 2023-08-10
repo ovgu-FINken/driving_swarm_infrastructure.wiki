@@ -19,7 +19,7 @@ However, for the Turtlebots in our DrivingSwarm the whole thing needs to be **na
 ## Create a gazebo world from the map
 
 To use a given scenario within a simulation, we can create a world file that is used by gazebo.
-The first step is to create a 3d-model from the map file.
+The first step is to create a 3d-model from the map file. You may need to run `pip install pycollada trimesh` to install the necessary python packages.
 ```
 ros2 launch map2gazebo mapfromfile2gazebo.launch.py map_file:=YOUR_MAP.yaml
 ```
