@@ -26,6 +26,7 @@ ros2 launch map2gazebo mapfromfile2gazebo.launch.py map_file:=YOUR_MAP.yaml
 
 Then we need to create a gazebo model. Copy the `lndw2022` folder in `driving_swarm_bringup/models` and give it the same name as your map.
 Then, in the files, replace all instances of lndw2022 with the name of your map.
+In addition, you have to copy the file `lndw2022.world` in the directory `driving_swarm_bringup/worlds` and modify its content to match your newly created folder and map file.
 
 Test to use a simulation with your map, and the simulated environment for your map to verify the results.
 
