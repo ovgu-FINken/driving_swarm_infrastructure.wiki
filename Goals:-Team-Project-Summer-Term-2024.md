@@ -23,11 +23,14 @@ Stretch Goal: Second Scenario (1m Grid)
 ## Statistical Evaluation
 
 Compare the algorithm performance of the different algorithms based on their performance.
+Analyze the following performance metrics:
 
-- [ ] What algorithm performs best and why?
-- [ ] Which algorithm completes the most goal in each scenario?
-- [ ] Which algorithms completes goal most quickly?
+- [ ] Number of completed goals in each scenario
+- [ ] Time to Goal
+
+Based on the performance metrics:
 - [ ] Does the performance of algorithms differs significantly?
+- [ ] What algorithm performs best and why?
 
 ## Documentation
 
