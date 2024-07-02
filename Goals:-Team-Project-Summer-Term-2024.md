@@ -26,4 +26,14 @@ Compare the algorithm performance of the different algorithms based on their per
 
 - [ ]
 
-## Paper
+## Documentation
+
+- [ ] Do a presentation (End of Project)
+- [ ] Document the results
+  - [ ] How does each algorithm work
+  - [ ] What experiments did you do
+  - [ ] What were the results
+
+
+Stretch Goal:
+- [ ] Submit a paper to ICRA2025
