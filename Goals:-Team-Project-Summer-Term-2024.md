@@ -29,7 +29,7 @@ Analyze the following performance metrics:
 - [ ] Time to Goal
 
 Based on the performance metrics:
-- [ ] Does the performance of algorithms differs significantly?
+- [ ] Does the performance of algorithms differs significantly? (Mann-Whitney-U test + Bonferroni(-Holm) Correction)
 - [ ] What algorithm performs best and why?
 
 ## Documentation
