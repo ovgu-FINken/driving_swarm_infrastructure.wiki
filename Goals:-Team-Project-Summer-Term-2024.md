@@ -24,7 +24,10 @@ Stretch Goal: Second Scenario (1m Grid)
 
 Compare the algorithm performance of the different algorithms based on their performance.
 
-- [ ]
+- [ ] What algorithm performs best and why?
+- [ ] Which algorithm completes the most goal in each scenario?
+- [ ] Which algorithms completes goal most quickly?
+- [ ] Does the performance of algorithms differs significantly?
 
 ## Documentation
 
