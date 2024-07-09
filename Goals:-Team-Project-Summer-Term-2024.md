@@ -45,4 +45,4 @@ Stretch Goal:
 
 
 Stretch Goal:
-- [ ] Submit a paper to ICRA2025
+- [ ] Submit a paper to ICRA2025 DEADLINE Sept 15
