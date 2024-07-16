@@ -1,6 +1,8 @@
 # Goals for Driving Swarm Team Project Summer Term 2024
 Deadline: Okt 07
 
+(Klausurenphase:22.07-31.07)
+
 ## Algorithms
 
 Implement the following algorithms and verify that they are working. Gather a performance dataset for each algorithm.
