@@ -24,6 +24,7 @@ Stretch Goal: Second Scenario (1m Grid)
 - [ ] Real Robots
 
 ## Statistical Evaluation
+1 week (30.09.)
 
 Compare the algorithm performance of the different algorithms based on their performance.
 Analyze the following performance metrics:
@@ -40,6 +41,7 @@ Stretch Goal:
 
 ## Documentation
 
+1 week (07.10.)
 - [ ] Do a presentation (End of Project)
 - [ ] Document the results
   - [ ] How does each algorithm work
