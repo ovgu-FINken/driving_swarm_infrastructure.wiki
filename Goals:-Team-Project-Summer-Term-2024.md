@@ -9,10 +9,13 @@ Implement the following algorithms and verify that they are working. Gather a pe
 - [ ] Conflict-Based Search (Global Planner)
 - [ ] Prioritized Planning
 - [ ] Priority-Based Search
+
+Stretch Goal
 - [ ] Safe Interval Path Planning
 
 ## Experiments
 
+latest start (26.08)
 Measure the performance of each algorithm in experiments using the following environments
 - [ ] Discrete Simulation
 - [ ] Gazebo Simulation
@@ -23,8 +26,11 @@ Stretch Goal: Second Scenario (1m Grid)
 - [ ] Gazebo Simulation
 - [ ] Real Robots
 
+4 Wochen
+
 ## Statistical Evaluation
-1 week (30.09.)
+
+latest start: 23.09. (1 week time)
 
 Compare the algorithm performance of the different algorithms based on their performance.
 Analyze the following performance metrics:
@@ -39,9 +45,11 @@ Based on the performance metrics:
 Stretch Goal:
 - [ ] Analyze Deadlocks
 
+deadline (30.09.)
+
 ## Documentation
 
-1 week (07.10.)
+latest start 30.09. (1 week time)
 - [ ] Do a presentation (End of Project)
 - [ ] Document the results
   - [ ] How does each algorithm work
